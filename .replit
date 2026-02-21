@@ -34,8 +34,24 @@ author = "agent"
 task = "workflow.run"
 args = "PHP Development Server"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Inventory Pro Server"
+
 [[workflows.workflow]]
 name = "PHP Development Server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "php -S 0.0.0.0:5000"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow]]
+name = "Inventory Pro Server"
 author = "agent"
 
 [[workflows.workflow.tasks]]
