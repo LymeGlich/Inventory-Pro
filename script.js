@@ -1,3 +1,7 @@
+async function fetchData() {
+    await Promise.all([fetchProducts(), fetchInvoices()]);
+}
+
 async function fetchProducts() {
     try {
         const response = await fetch('/api/products.php');
@@ -28,4 +32,53 @@ async function fetchProducts() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', fetchProducts);
+async function fetchInvoices() {
+    try {
+        const response = await fetch('/api/invoices.php');
+        const invoices = await response.json();
+        const listDiv = document.getElementById('invoice-list');
+        
+        if (invoices.error) {
+            listDiv.innerHTML = `<p class="text-danger">${invoices.error}</p>`;
+            return;
+        }
+
+        if (invoices.length === 0) {
+            listDiv.innerHTML = '<p class="text-muted">No invoices recorded yet.</p>';
+            return;
+        }
+
+        let html = '<table class="table table-sm"><thead><tr><th>Date</th><th>Type</th><th>Total</th></tr></thead><tbody>';
+        invoices.forEach(inv => {
+            const badgeClass = inv.type === 'sales' ? 'bg-info' : 'bg-warning text-dark';
+            html += `<tr><td>${new Date(inv.invoice_date).toLocaleDateString()}</td><td><span class="badge ${badgeClass}">${inv.type}</span></td><td>$${inv.total_amount}</td></tr>`;
+        });
+        html += '</tbody></table>';
+        listDiv.innerHTML = html;
+    } catch (err) {
+        document.getElementById('invoice-list').innerHTML = '<p class="text-danger">Error loading invoices.</p>';
+    }
+}
+
+document.getElementById('addProductForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    
+    try {
+        const response = await fetch('/api/products.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('addProductModal')).hide();
+            e.target.reset();
+            fetchProducts();
+        }
+    } catch (err) {
+        alert('Failed to save product');
+    }
+});
+
+document.addEventListener('DOMContentLoaded', fetchData);

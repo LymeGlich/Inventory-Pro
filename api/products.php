@@ -11,10 +11,18 @@ try {
     $pdo = new PDO($dsn);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $stmt = $pdo->query("SELECT * FROM products ORDER BY name ASC");
-    $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    echo json_encode($products);
+    $input = json_decode(file_get_contents('php://input'), true);
+    
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $stmt = $pdo->prepare("INSERT INTO products (name, description, price, stock_quantity, low_stock_threshold) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$input['name'], $input['description'], $input['price'], $input['stock_quantity'], $input['low_stock_threshold']]);
+        echo json_encode(['success' => true]);
+    } else {
+        $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC");
+        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
 } catch (PDOException $e) {
+    http_response_code(500);
     echo json_encode(['error' => $e->getMessage()]);
 }
 ?>

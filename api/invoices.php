@@ -1,0 +1,43 @@
+<?php
+header('Content-Type: application/json');
+$host = getenv('PGHOST');
+$port = getenv('PGPORT');
+$dbname = getenv('PGDATABASE');
+$user = getenv('PGUSER');
+$password = getenv('PGPASSWORD');
+
+try {
+    $dsn = "pgsql:host=$host;port=$port;dbname=$dbname;user=$user;password=$password";
+    $pdo = new PDO($dsn);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $input = json_decode(file_get_contents('php://input'), true);
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $pdo->beginTransaction();
+        
+        $stmt = $pdo->prepare("INSERT INTO invoices (type, total_amount) VALUES (?, ?)");
+        $stmt->execute([$input['type'], $input['total_amount']]);
+        $invoiceId = $pdo->lastInsertId();
+
+        $itemStmt = $pdo->prepare("INSERT INTO invoice_items (invoice_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)");
+        $stockStmt = $pdo->prepare("UPDATE products SET stock_quantity = stock_quantity + ? WHERE id = ?");
+
+        foreach ($input['items'] as $item) {
+            $itemStmt->execute([$invoiceId, $item['product_id'], $item['quantity'], $item['unit_price']]);
+            $stockAdjustment = ($input['type'] === 'sales') ? -$item['quantity'] : $item['quantity'];
+            $stockStmt->execute([$stockAdjustment, $item['product_id']]);
+        }
+
+        $pdo->commit();
+        echo json_encode(['success' => true]);
+    } else {
+        $stmt = $pdo->query("SELECT * FROM invoices ORDER BY invoice_date DESC");
+        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
+} catch (PDOException $e) {
+    if (isset($pdo)) $pdo->rollBack();
+    http_response_code(500);
+    echo json_encode(['error' => $e->getMessage()]);
+}
+?>
