@@ -65,6 +65,35 @@ body {
     border-radius: 8px;
 }
 
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.rtl .sidebar {
+    border-right: none;
+    border-left: 1px solid #dee2e6;
+}
+
+.rtl .ms-sm-auto {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+.rtl .me-2 {
+    margin-right: 0 !important;
+    margin-left: 0.5rem !important;
+}
+
+.rtl .border-start {
+    border-start: none !important;
+    border-right: 4px solid !important;
+}
+
+.rtl .border-primary { border-right-color: #0d6efd !important; }
+.rtl .border-warning { border-right-color: #ffc107 !important; }
+.rtl .border-success { border-right-color: #198754 !important; }
+
 .page-content {
     animation: fadeIn 0.3s ease-in-out;
 }

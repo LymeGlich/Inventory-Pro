@@ -14,7 +14,12 @@
       <!-- Sidebar -->
       <nav class="col-md-2 d-none d-md-block bg-white sidebar shadow-sm min-vh-100">
         <div class="position-sticky pt-4 px-3">
-          <h5 class="text-primary mb-4 px-2">Inventory Pro</h5>
+          <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+            <h5 class="text-primary mb-0">Inventory Pro</h5>
+            <button class="btn btn-sm btn-outline-secondary" id="lang-toggle" onclick="toggleLanguage()">
+              AR
+            </button>
+          </div>
           <ul class="nav flex-column gap-2">
             <li class="nav-item">
               <a class="nav-link active rounded-3 d-flex align-items-center" href="#" onclick="showPage('dashboard')">
