@@ -13,19 +13,6 @@ deploymentTarget = "static"
 runButton = "Project"
 
 [[workflows.workflow]]
-name = "Serve static"
-mode = "parallel"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = """
-echo \"Serving HTML, open the Preview to see your output.
-To see changes you make, you can hit the refresh button in the preview, you do \u001B[1mnot\u001B[0m have to stop and run again.
-Console logs are available in the Preview devtools or your browser devtools.\" && static-web-server -w ./.config/static-web-server.toml > /dev/null 2>&1
-"""
-waitForPort = 80
-
-[[workflows.workflow]]
 name = "Project"
 mode = "parallel"
 author = "agent"
@@ -34,24 +21,8 @@ author = "agent"
 task = "workflow.run"
 args = "PHP Development Server"
 
-[[workflows.workflow.tasks]]
-task = "workflow.run"
-args = "Inventory Pro Server"
-
 [[workflows.workflow]]
 name = "PHP Development Server"
-author = "agent"
-
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "php -S 0.0.0.0:5000"
-waitForPort = 5000
-
-[workflows.workflow.metadata]
-outputType = "webview"
-
-[[workflows.workflow]]
-name = "Inventory Pro Server"
 author = "agent"
 
 [[workflows.workflow.tasks]]

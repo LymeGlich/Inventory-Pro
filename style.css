@@ -1,37 +1,75 @@
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f0f2f5;
+}
+
+.sidebar {
+    border-right: 1px solid #dee2e6;
+    z-index: 100;
+}
+
+.sidebar .nav-link {
+    font-weight: 500;
+    transition: all 0.2s;
+    padding: 0.75rem 1rem;
+}
+
+.sidebar .nav-link:hover {
     background-color: #f8f9fa;
 }
 
-.navbar-brand {
-    font-weight: bold;
-    letter-spacing: 1px;
+.sidebar .nav-link.active {
+    background-color: #e7f1ff !important;
+    color: #0d6efd !important;
 }
 
 .card {
     border: none;
-    border-radius: 10px;
-    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: transform 0.2s;
 }
 
-.list-group-item {
-    border: none;
-    padding: 12px 20px;
+.card-title {
+    font-weight: 700;
 }
 
-.list-group-item.active {
-    background-color: #0d6efd;
-    border-radius: 8px;
+.table {
+    margin-bottom: 0;
 }
 
 .table thead th {
-    border-top: none;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
-    font-size: 0.85rem;
-    color: #6c757d;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
 }
 
 .badge {
-    padding: 6px 10px;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding: 0.5em 0.8em;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.page-content {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
