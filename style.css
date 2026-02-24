@@ -94,6 +94,22 @@ body.rtl {
 .rtl .border-warning { border-right-color: #ffc107 !important; }
 .rtl .border-success { border-right-color: #198754 !important; }
 
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .sidebar {
+        min-vh-100: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+    }
+}
+
+/* Animations */
+.card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
 .page-content {
     animation: fadeIn 0.3s ease-in-out;
 }

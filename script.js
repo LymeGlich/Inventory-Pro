@@ -148,7 +148,119 @@ function updateDashboard(products, invoices) {
     });
     html += '</tbody></table>';
     recentDiv.innerHTML = html;
+
+    // Poplate Invoice Product Select
+    const productSelects = document.querySelectorAll('.product-select');
+    productSelects.forEach(select => {
+        const currentValue = select.value;
+        select.innerHTML = '<option value="">Select Product</option>' + 
+            products.map(p => `<option value="${p.id}" data-price="${p.price}">${p.name} ($${p.price})</option>`).join('');
+        if (currentValue) select.value = currentValue;
+    });
 }
+
+function addInvoiceItemRow() {
+    const container = document.getElementById('invoice-items-container');
+    const row = container.querySelector('.item-row').cloneNode(true);
+    row.querySelectorAll('input').forEach(input => input.value = '');
+    row.querySelector('.remove-item').style.display = 'block';
+    container.appendChild(row);
+    
+    row.querySelector('.remove-item').addEventListener('click', () => {
+        row.remove();
+        calculateInvoiceTotal();
+    });
+    
+    row.querySelector('.product-select').addEventListener('change', (e) => {
+        const price = e.target.selectedOptions[0].dataset.price;
+        row.querySelector('input[name="unit_price[]"]').value = price || '';
+        calculateInvoiceTotal();
+    });
+
+    row.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', calculateInvoiceTotal);
+    });
+}
+
+function calculateInvoiceTotal() {
+    let total = 0;
+    document.querySelectorAll('.item-row').forEach(row => {
+        const qty = parseFloat(row.querySelector('input[name="quantity[]"]').value) || 0;
+        const price = parseFloat(row.querySelector('input[name="unit_price[]"]').value) || 0;
+        total += qty * price;
+    });
+    document.getElementById('invoice-total').innerText = total.toFixed(2);
+}
+
+document.getElementById('addInvoiceForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const type = formData.get('type');
+    const productIds = formData.getAll('product_id[]');
+    const quantities = formData.getAll('quantity[]');
+    const unitPrices = formData.getAll('unit_price[]');
+    
+    const items = productIds.map((id, i) => ({
+        product_id: id,
+        quantity: quantities[i],
+        unit_price: unitPrices[i]
+    })).filter(item => item.product_id && item.quantity > 0);
+
+    const total_amount = items.reduce((sum, item) => sum + (item.quantity * item.unit_price), 0);
+
+    try {
+        const response = await fetch('/api/invoices.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, total_amount, items })
+        });
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('addInvoiceModal')).hide();
+            e.target.reset();
+            document.getElementById('invoice-items-container').innerHTML = ''; // Reset rows
+            addInvoiceItemRow(); // Add one initial row
+            fetchData();
+        }
+    } catch (err) {
+        alert('Error saving invoice');
+    }
+});
+
+async function generatePDF() {
+    const btn = event.target;
+    const originalText = btn.innerText;
+    btn.innerText = 'Generating...';
+    btn.disabled = true;
+
+    try {
+        const response = await fetch('/api/generate_report.php', { method: 'POST' });
+        const result = await response.json();
+        if (result.success) {
+            window.location.href = result.path;
+        } else {
+            alert('Error generating report: ' + result.error);
+        }
+    } catch (err) {
+        alert('Failed to connect to server');
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    showPage('dashboard');
+    // Initialize first row events
+    document.querySelector('.product-select')?.addEventListener('change', (e) => {
+        const row = e.target.closest('.item-row');
+        const price = e.target.selectedOptions[0].dataset.price;
+        row.querySelector('input[name="unit_price[]"]').value = price || '';
+        calculateInvoiceTotal();
+    });
+    document.querySelectorAll('.item-row input').forEach(input => {
+        input.addEventListener('input', calculateInvoiceTotal);
+    });
+});
 
 function renderProducts(products) {
     const listDiv = document.getElementById('product-list');
