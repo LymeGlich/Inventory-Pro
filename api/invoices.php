@@ -24,9 +24,13 @@ try {
         $stockStmt = $pdo->prepare("UPDATE products SET stock_quantity = stock_quantity + ? WHERE id = ?");
 
         foreach ($input['items'] as $item) {
-            $itemStmt->execute([$invoiceId, $item['product_id'], $item['quantity'], $item['unit_price']]);
-            $stockAdjustment = ($input['type'] === 'sales') ? -$item['quantity'] : $item['quantity'];
-            $stockStmt->execute([$stockAdjustment, $item['product_id']]);
+            $prodId = intval($item['product_id']);
+            $qty = intval($item['quantity']);
+            $price = floatval($item['unit_price']);
+            
+            $itemStmt->execute([$invoiceId, $prodId, $qty, $price]);
+            $stockAdjustment = ($input['type'] === 'sales') ? -$qty : $qty;
+            $stockStmt->execute([$stockAdjustment, $prodId]);
         }
 
         $pdo->commit();

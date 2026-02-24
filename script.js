@@ -93,16 +93,25 @@ function toggleLanguage() {
     fetchData(); // Refresh dynamic content
 }
 
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+}
+
 function showPage(pageId) {
     // Update Sidebar
     document.querySelectorAll('.sidebar .nav-link').forEach(link => {
         link.classList.remove('active', 'bg-primary', 'text-white');
         link.classList.add('text-dark');
-        if (link.innerText.toLowerCase().includes(pageId)) {
+        if (link.querySelector('span').innerText.toLowerCase().includes(pageId)) {
             link.classList.add('active');
             link.classList.remove('text-dark');
         }
     });
+
+    // Close sidebar on mobile after selection
+    if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.remove('show');
+    }
 
     // Show Content
     document.querySelectorAll('.page-content').forEach(page => {
@@ -201,9 +210,9 @@ document.getElementById('addInvoiceForm')?.addEventListener('submit', async (e) 
     const unitPrices = formData.getAll('unit_price[]');
     
     const items = productIds.map((id, i) => ({
-        product_id: id,
-        quantity: quantities[i],
-        unit_price: unitPrices[i]
+        product_id: parseInt(id),
+        quantity: parseInt(quantities[i]),
+        unit_price: parseFloat(unitPrices[i])
     })).filter(item => item.product_id && item.quantity > 0);
 
     const total_amount = items.reduce((sum, item) => sum + (item.quantity * item.unit_price), 0);

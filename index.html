@@ -11,11 +11,19 @@
 <body class="bg-light">
   <div class="container-fluid">
     <div class="row">
+      <!-- Mobile Toggle -->
+      <div class="col-12 d-md-none bg-white p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="text-primary mb-0">Inventory Pro</h5>
+        <button class="btn btn-outline-primary btn-sm" onclick="toggleSidebar()">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+
       <!-- Sidebar -->
-      <nav class="col-md-2 d-none d-md-block bg-white sidebar shadow-sm min-vh-100">
+      <nav id="sidebar" class="col-md-2 d-none d-md-block bg-white sidebar shadow-sm min-vh-100">
         <div class="position-sticky pt-4 px-3">
           <div class="d-flex justify-content-between align-items-center mb-4 px-2">
-            <h5 class="text-primary mb-0">Inventory Pro</h5>
+            <h5 class="text-primary mb-0 d-none d-md-block">Inventory Pro</h5>
             <button class="btn btn-sm btn-outline-secondary" id="lang-toggle" onclick="toggleLanguage()">
               AR
             </button>
@@ -23,22 +31,22 @@
           <ul class="nav flex-column gap-2">
             <li class="nav-item">
               <a class="nav-link active rounded-3 d-flex align-items-center" href="#" onclick="showPage('dashboard')">
-                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                <i class="bi bi-speedometer2 me-2"></i> <span>Dashboard</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-dark rounded-3 d-flex align-items-center" href="#" onclick="showPage('products')">
-                <i class="bi bi-box-seam me-2"></i> Products
+                <i class="bi bi-box-seam me-2"></i> <span>Products</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-dark rounded-3 d-flex align-items-center" href="#" onclick="showPage('invoices')">
-                <i class="bi bi-file-earmark-text me-2"></i> Invoices
+                <i class="bi bi-file-earmark-text me-2"></i> <span>Invoices</span>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-dark rounded-3 d-flex align-items-center" href="#" onclick="showPage('reports')">
-                <i class="bi bi-graph-up me-2"></i> Reports
+                <i class="bi bi-graph-up me-2"></i> <span>Reports</span>
               </a>
             </li>
           </ul>
@@ -46,45 +54,45 @@
       </nav>
 
       <!-- Main Content -->
-      <main class="col-md-10 ms-sm-auto px-md-4 bg-light py-4">
+      <main id="main-content" class="col-md-10 ms-sm-auto px-md-4 bg-light py-4">
         <!-- Dashboard Page -->
         <div id="page-dashboard" class="page-content">
           <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
             <h1 class="h2">Dashboard</h1>
           </div>
-          <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-4">
             <div class="col">
               <div class="card h-100 border-0 shadow-sm border-start border-primary border-4">
                 <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Total Products</h6>
-                  <h2 class="card-title mb-0" id="stat-products">-</h2>
+                  <h6 class="card-subtitle mb-2 text-muted small text-uppercase">Total Products</h6>
+                  <h2 class="card-title mb-0 h3" id="stat-products">-</h2>
                 </div>
               </div>
             </div>
             <div class="col">
               <div class="card h-100 border-0 shadow-sm border-start border-warning border-4">
                 <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Low Stock Items</h6>
-                  <h2 class="card-title mb-0 text-warning" id="stat-low-stock">-</h2>
+                  <h6 class="card-subtitle mb-2 text-muted small text-uppercase">Low Stock Items</h6>
+                  <h2 class="card-title mb-0 text-warning h3" id="stat-low-stock">-</h2>
                 </div>
               </div>
             </div>
             <div class="col">
               <div class="card h-100 border-0 shadow-sm border-start border-success border-4">
                 <div class="card-body">
-                  <h6 class="card-subtitle mb-2 text-muted">Total Sales</h6>
-                  <h2 class="card-title mb-0 text-success" id="stat-sales">-</h2>
+                  <h6 class="card-subtitle mb-2 text-muted small text-uppercase">Total Sales</h6>
+                  <h2 class="card-title mb-0 text-success h3" id="stat-sales">-</h2>
                 </div>
               </div>
             </div>
           </div>
           <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3">
-              <h5 class="mb-0">Recent Activity</h5>
+              <h5 class="mb-0 h6 text-uppercase fw-bold text-muted">Recent Activity</h5>
             </div>
-            <div class="card-body">
+            <div class="card-body p-0">
               <div id="dashboard-recent" class="table-responsive">
-                <p class="text-muted">Loading...</p>
+                <p class="p-4 text-muted">Loading...</p>
               </div>
             </div>
           </div>
@@ -92,7 +100,7 @@
 
         <!-- Products Page -->
         <div id="page-products" class="page-content d-none">
-          <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pb-2 mb-3 border-bottom">
             <h1 class="h2">Products</h1>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
               <i class="bi bi-plus-lg"></i> Add Product
@@ -101,7 +109,7 @@
           <div class="card shadow-sm">
             <div class="card-body p-0">
               <div id="product-list" class="table-responsive">
-                <p class="p-4">Loading products...</p>
+                <p class="p-4 text-muted">Loading products...</p>
               </div>
             </div>
           </div>
@@ -109,7 +117,7 @@
 
         <!-- Invoices Page -->
         <div id="page-invoices" class="page-content d-none">
-          <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pb-2 mb-3 border-bottom">
             <h1 class="h2">Invoices</h1>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addInvoiceModal">
               <i class="bi bi-plus-lg"></i> Create Invoice
@@ -130,26 +138,30 @@
             <h1 class="h2">Reports</h1>
           </div>
           <div class="row g-4">
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm border-0">
                 <div class="card-body text-center py-5">
-                  <i class="bi bi-file-earmark-spreadsheet text-success display-4 mb-3"></i>
-                  <h4>Inventory Report</h4>
-                  <p class="text-muted">Download current stock levels and pricing in Excel format.</p>
-                  <a href="/public/reports/inventory_report.xlsx" class="btn btn-success mt-3" download>
+                  <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                    <i class="bi bi-file-earmark-spreadsheet text-success h2 mb-0"></i>
+                  </div>
+                  <h5>Inventory Report</h5>
+                  <p class="text-muted small">Current stock levels in Excel</p>
+                  <a href="/public/reports/inventory_report.xlsx" class="btn btn-success w-100 mt-2" download>
                     Download Excel
                   </a>
                 </div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm border-0">
                 <div class="card-body text-center py-5">
-                  <i class="bi bi-file-earmark-pdf text-danger display-4 mb-3"></i>
-                  <h4>Sales Analysis (PDF)</h4>
-                  <p class="text-muted">Generate and download full sales performance report.</p>
-                  <button class="btn btn-danger mt-3" onclick="generatePDF()">
-                    Generate & Download PDF
+                  <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                    <i class="bi bi-file-earmark-pdf text-danger h2 mb-0"></i>
+                  </div>
+                  <h5>Sales Analysis (PDF)</h5>
+                  <p class="text-muted small">Full sales performance report</p>
+                  <button class="btn btn-danger w-100 mt-2" onclick="generatePDF()">
+                    Generate PDF
                   </button>
                 </div>
               </div>

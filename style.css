@@ -96,11 +96,29 @@ body.rtl {
 
 /* Mobile optimization */
 @media (max-width: 768px) {
-    .sidebar {
-        min-vh-100: auto;
-        position: relative;
-        border-right: none;
-        border-bottom: 1px solid #dee2e6;
+    #sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        width: 250px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        display: block !important;
+    }
+    #sidebar.show {
+        left: 0;
+    }
+    .rtl #sidebar {
+        left: auto;
+        right: -100%;
+    }
+    .rtl #sidebar.show {
+        right: 0;
+    }
+    #main-content {
+        margin-left: 0 !important;
+        width: 100%;
     }
 }
 
