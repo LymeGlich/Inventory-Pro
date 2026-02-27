@@ -4,7 +4,8 @@ header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $output = [];
     $retval = 0;
-    exec('python3 reports/generate_pdf.py 2>&1', $output, $retval);
+    $path = dirname(__DIR__) . '/reports/generate_pdf.py';
+    exec("python3 $path 2>&1", $output, $retval);
     
     if ($retval === 0) {
         echo json_encode(['success' => true, 'path' => '/public/reports/sales_analysis.pdf']);
