@@ -49,6 +49,11 @@
                 <i class="bi bi-graph-up me-2"></i> <span>Reports</span>
               </a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark rounded-3 d-flex align-items-center" href="#" onclick="showPage('about')">
+                <i class="bi bi-info-circle me-2"></i> <span>About</span>
+              </a>
+            </li>
           </ul>
         </div>
       </nav>
@@ -168,6 +173,45 @@
             </div>
           </div>
         </div>
+
+        <!-- About Page -->
+        <div id="page-about" class="page-content d-none">
+          <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+            <h1 class="h2">About Project</h1>
+          </div>
+          <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+              <div class="row align-items-center">
+                <div class="col-md-4 text-center mb-4 mb-md-0">
+                   <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-5">
+                    <i class="bi bi-mortarboard text-primary display-1"></i>
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <h3 class="text-primary mb-3">Graduation Project</h3>
+                  <div class="mb-4">
+                    <h5 class="text-muted small text-uppercase fw-bold mb-1">Project Name</h5>
+                    <p class="h4">Inventory Pro - Inventory & Sales Management System</p>
+                  </div>
+                  <div class="row g-4">
+                    <div class="col-sm-6">
+                      <h5 class="text-muted small text-uppercase fw-bold mb-1">Student Name</h5>
+                      <p class="h5">حبيبة سيد الشاذلي سعد الله</p>
+                    </div>
+                    <div class="col-sm-6">
+                      <h5 class="text-muted small text-uppercase fw-bold mb-1">Supervised By</h5>
+                      <p class="h5">البشمهندس / المشرف على المشروع</p>
+                    </div>
+                  </div>
+                  <hr class="my-4">
+                  <p class="text-muted">
+                    This project was developed as part of the graduation requirements, focusing on modern web technologies to solve real-world business challenges in inventory and sales tracking.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </main>
 
       <!-- Add Product Modal -->
@@ -234,6 +278,27 @@
                   <h5 class="mb-0">Total: $<span id="invoice-total">0.00</span></h5>
                   <button type="submit" class="btn btn-primary">Create Invoice</button>
                 </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Edit Product Modal -->
+      <div class="modal fade" id="editProductModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Edit Product</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <form id="editProductForm">
+                <input type="hidden" name="id">
+                <div class="mb-3"><label class="form-label">Name</label><input type="text" name="name" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Price</label><input type="number" step="0.01" name="price" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Current Stock</label><input type="number" name="stock_quantity" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label">Low Stock Alert at</label><input type="number" name="low_stock_threshold" class="form-control"></div>
+                <button type="submit" class="btn btn-primary w-100">Update Product</button>
               </form>
             </div>
           </div>

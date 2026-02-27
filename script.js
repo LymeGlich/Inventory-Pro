@@ -30,6 +30,7 @@ const translations = {
         products: 'المنتجات',
         invoices: 'الفواتير',
         reports: 'التقارير',
+        about: 'حول المشروع',
         total_products: 'إجمالي المنتجات',
         low_stock: 'عناصر منخفضة المخزون',
         total_sales: 'إجمالي المبيعات',
@@ -48,7 +49,11 @@ const translations = {
         date: 'التاريخ',
         type: 'النوع',
         total: 'الإجمالي',
-        edit: 'تعديل'
+        edit: 'تعديل',
+        update_product: 'تحديث المنتج',
+        graduation_project: 'مشروع التخرج',
+        supervised_by: 'تحت إشراف',
+        student_name: 'اسم الطالبة'
     }
 };
 
@@ -59,16 +64,37 @@ function toggleLanguage() {
     
     // Update Sidebar
     const navLinks = document.querySelectorAll('.sidebar .nav-link');
-    navLinks[0].innerHTML = `<i class="bi bi-speedometer2 ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> ${translations[currentLang].dashboard}`;
-    navLinks[1].innerHTML = `<i class="bi bi-box-seam ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> ${translations[currentLang].products}`;
-    navLinks[2].innerHTML = `<i class="bi bi-file-earmark-text ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> ${translations[currentLang].invoices}`;
-    navLinks[3].innerHTML = `<i class="bi bi-graph-up ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> ${translations[currentLang].reports}`;
+    navLinks[0].innerHTML = `<i class="bi bi-speedometer2 ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> <span>${translations[currentLang].dashboard}</span>`;
+    navLinks[1].innerHTML = `<i class="bi bi-box-seam ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> <span>${translations[currentLang].products}</span>`;
+    navLinks[2].innerHTML = `<i class="bi bi-file-earmark-text ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> <span>${translations[currentLang].invoices}</span>`;
+    navLinks[3].innerHTML = `<i class="bi bi-graph-up ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> <span>${translations[currentLang].reports}</span>`;
+    navLinks[4].innerHTML = `<i class="bi bi-info-circle ${currentLang === 'ar' ? 'ms-2' : 'me-2'}"></i> <span>${translations[currentLang].about}</span>`;
 
     // Update Titles
     document.querySelector('#page-dashboard h1').innerText = translations[currentLang].dashboard;
     document.querySelector('#page-products h1').innerText = translations[currentLang].products;
     document.querySelector('#page-invoices h1').innerText = translations[currentLang].invoices;
     document.querySelector('#page-reports h1').innerText = translations[currentLang].reports;
+    document.querySelector('#page-about h1').innerText = translations[currentLang].about;
+
+    // About Section Arabic
+    if (currentLang === 'ar') {
+        document.querySelector('#page-about h3').innerText = 'مشروع التخرج';
+        document.querySelectorAll('#page-about .text-muted.small.text-uppercase').forEach((el, i) => {
+            if (i === 0) el.innerText = 'اسم المشروع';
+            if (i === 1) el.innerText = 'اسم الطالبة';
+            if (i === 2) el.innerText = 'تحت إشراف';
+        });
+        document.querySelector('#page-about p.text-muted').innerText = 'تم تطوير هذا المشروع كجزء من متطلبات التخرج، مع التركيز على تقنيات الويب الحديثة لحل تحديات الأعمال الواقعية في تتبع المخزون والمبيعات.';
+    } else {
+        document.querySelector('#page-about h3').innerText = 'Graduation Project';
+        document.querySelectorAll('#page-about .text-muted.small.text-uppercase').forEach((el, i) => {
+            if (i === 0) el.innerText = 'Project Name';
+            if (i === 1) el.innerText = 'Student Name';
+            if (i === 2) el.innerText = 'Supervised By';
+        });
+        document.querySelector('#page-about p.text-muted').innerText = 'This project was developed as part of the graduation requirements, focusing on modern web technologies to solve real-world business challenges in inventory and sales tracking.';
+    }
 
     // Update Stats Labels
     document.querySelectorAll('.card-subtitle').forEach((el, i) => {
@@ -79,19 +105,39 @@ function toggleLanguage() {
 
     document.querySelector('.card-header h5').innerText = translations[currentLang].recent_activity;
     document.querySelector('#page-products .btn-primary').innerHTML = `<i class="bi bi-plus-lg"></i> ${translations[currentLang].add_product}`;
-    document.querySelector('#page-invoices .btn-outline-primary').innerText = translations[currentLang].create_invoice;
-
-    // Update Report Cards
-    const reportCards = document.querySelectorAll('#page-reports .card-body');
-    reportCards[0].querySelector('h4').innerText = translations[currentLang].inventory_report;
-    reportCards[0].querySelector('p').innerText = translations[currentLang].download_excel;
-    reportCards[0].querySelector('a').innerText = translations[currentLang].download_excel;
-    
-    reportCards[1].querySelector('h4').innerText = translations[currentLang].sales_analysis;
-    reportCards[1].querySelector('p').innerText = translations[currentLang].coming_soon;
+    document.querySelector('#page-invoices .btn-primary').innerHTML = `<i class="bi bi-plus-lg"></i> ${translations[currentLang].create_invoice}`;
 
     fetchData(); // Refresh dynamic content
 }
+
+function openEditModal(id, name, price, stock, threshold) {
+    const modal = new bootstrap.Modal(document.getElementById('editProductModal'));
+    const form = document.getElementById('editProductForm');
+    form.elements['id'].value = id;
+    form.elements['name'].value = name;
+    form.elements['price'].value = price;
+    form.elements['stock_quantity'].value = stock;
+    form.elements['low_stock_threshold'].value = threshold;
+    modal.show();
+}
+
+document.getElementById('editProductForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    try {
+        const response = await fetch('/api/products.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('editProductModal')).hide();
+            fetchData();
+        }
+    } catch (err) {
+        alert('Error updating product');
+    }
+});
 
 function toggleSidebar() {
     document.getElementById('sidebar').classList.toggle('show');
@@ -284,7 +330,7 @@ function renderProducts(products) {
             <td class="fw-bold">${p.name}</td>
             <td>$${p.price}</td>
             <td><span class="badge bg-light text-dark border">${p.stock_quantity}</span></td>
-            <td><button class="btn btn-sm btn-outline-secondary">${translations[currentLang].edit}</button></td>
+            <td><button class="btn btn-sm btn-outline-secondary" onclick="openEditModal(${p.id}, '${p.name}', ${p.price}, ${p.stock_quantity}, ${p.low_stock_threshold})">${translations[currentLang].edit}</button></td>
         </tr>`;
     });
     html += '</tbody></table>';

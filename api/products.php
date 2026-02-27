@@ -14,8 +14,15 @@ try {
     $input = json_decode(file_get_contents('php://input'), true);
     
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $stmt = $pdo->prepare("INSERT INTO products (name, description, price, stock_quantity, low_stock_threshold) VALUES (?, ?, ?, ?, ?)");
-        $stmt->execute([$input['name'], $input['description'], $input['price'], $input['stock_quantity'], $input['low_stock_threshold']]);
+        if (isset($input['id'])) {
+            // Update
+            $stmt = $pdo->prepare("UPDATE products SET name = ?, price = ?, stock_quantity = ?, low_stock_threshold = ? WHERE id = ?");
+            $stmt->execute([$input['name'], $input['price'], $input['stock_quantity'], $input['low_stock_threshold'], $input['id']]);
+        } else {
+            // Insert
+            $stmt = $pdo->prepare("INSERT INTO products (name, price, stock_quantity, low_stock_threshold) VALUES (?, ?, ?, ?)");
+            $stmt->execute([$input['name'], $input['price'], $input['stock_quantity'], $input['low_stock_threshold']]);
+        }
         echo json_encode(['success' => true]);
     } else {
         $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC");
