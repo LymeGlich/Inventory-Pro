@@ -21,7 +21,7 @@ def generate_pdf_report():
     """
     df = pd.read_sql(query, conn)
     
-    output_path = 'public/reports/sales_analysis.pdf'
+    output_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'public', 'reports', 'sales_analysis.pdf')
     os.makedirs('public/reports', exist_ok=True)
     
     doc = SimpleDocTemplate(output_path, pagesize=letter)
